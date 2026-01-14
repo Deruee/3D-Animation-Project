@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Core Concepts | 3D MasterClass</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .axis-card.x-axis { border-bottom: 4px solid #ff4d4d; } 
+        .axis-card.y-axis { border-bottom: 4px solid #00dfd8; } 
+        .axis-card.z-axis { border-bottom: 4px solid #007cf0; } 
+        
+        .axis-card.x-axis:hover {
+            cursor: pointer;
+            background: rgba(255, 77, 77, 0.1); 
+            transform: translateY(-5px);
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">EZ3D</div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="foundations.html" class="active" >Foundations</a></li> 
+            <li><a href="modeling.html">Modeling</a></li>
+            <li><a href="rigging.html">Rigging</a></li>
+            <li><a href="topic3.html">Animation</a></li>
+			<li><a href="about.html">About</a></li>
+			<li><a href="comments.html">Comments</a></li>
+        </ul>
+        <div class="hamburger" onclick="toggleMenu()">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+
+    <div class="container content-page">
+        <a href="foundations.html" class="btn" style="padding: 8px 20px; font-size: 0.9rem; margin-bottom: 2rem;">&larr; Back to Foundations</a>
+
+        <h1>Fundamentals of 3D Space</h1>
+        
+        <p style="text-align: center; max-width: 700px; margin: 0 auto 3rem auto;">
+            Before we start modeling, we must understand the environment we work in. Unlike 2D graphic design which uses width and height (X and Y), 3D adds a third dimension: <strong>Depth (Z)</strong>.
+        </p>
+
+        <h2>The 3D Coordinate System</h2>
+        <div class="card-grid" style="margin-bottom: 3rem;">
+            
+            <div class="card axis-card x-axis" onclick="window.open('https://www.youtube.com/shorts/nwX2-KpW87Q?feature=share', '_blank')" title="Click to watch: X-Axis Rotation">
+                <h3>X-Axis (Red) &#8599;</h3> 
+                <p>Represents horizontal movement (Left and Right). In most software, this line is colored red.</p>
+            </div>
+            
+            <div class="card axis-card y-axis" onclick="window.open('https://www.youtube.com/shorts/MgOs2pSbEcU?feature=share', '_blank')" title="Click to watch: Y-Axis Rotation">
+                <h3>Y-Axis (Green) &#8599;</h3> 
+                <p>Represents vertical movement (Up and Down). Usually colored green in software like Blender.</p>
+            </div>
+
+            <div class="card axis-card z-axis" onclick="window.open('https://www.youtube.com/shorts/AVOiiW4uRzo?feature=share', '_blank')" title="Click to watch: Z-Axis Rotation">
+                <h3>Z-Axis (Blue) &#8599;</h3>
+                <p>Represents depth (Forward and Backward). This is what makes "3D" possible.</p>
+            </div>
+
+        </div>
+
+        <hr>
+
+        <h2>Anatomy of a 3D Model</h2>
+        <div class="media-container">
+            <img src="images/vertex, edge, face.jpeg" alt="3D Components Diagram" class="responsive-img">
+            <p class="caption">Fig 0.1: The three components that make up any polygon mesh.</p>
+        </div>
+
+        <div style="background: rgba(255,255,255,0.05); padding: 2rem; border-radius: 15px; margin-bottom: 2rem;">
+            <ul style="list-style: disc; margin-left: 20px; color: var(--text-gray);">
+                <li style="margin-bottom: 10px;"><strong>Vertex (Verts):</strong> A single point in 3D space. It is the smallest unit of a 3D model.</li>
+                <li style="margin-bottom: 10px;"><strong>Edge:</strong> A straight line connecting two vertices.</li>
+                <li><strong>Face (Polygon):</strong> A flat surface enclosed by edges (usually 3 or 4). This is what is rendered and seen by the camera.</li>
+            </ul>
+        </div>
+
+        <hr>
+    </div>
+    
+    <footer>
+        <p>&copy; 2026 IM22103 Group Project.</p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

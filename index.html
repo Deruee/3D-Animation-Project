@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mastering 3D Animation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">EZ3D</div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="foundations.html">Foundations</a></li>
+            <li><a href="modeling.html">Modelling</a></li>
+            <li><a href="rigging.html">Rigging</a></li>
+            <li><a href="topic3.html">Animation</a></li>
+			<li><a href="about.html">About</a></li>
+			<li><a href="comments.html">Comments</a></li>
+        </ul>
+        <div class="hamburger" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Learn 3D Animation<br>from Scratch</h1>
+            <p>Unlock your creativity. A comprehensive guide to creating characters, environments, and motion graphics using industry standard techniques.</p>
+            <div style="margin-top: 20px;">
+                <a href="modeling.html" class="btn">Start Learning</a>
+                <a href="#video-preview" class="btn" style="background: transparent; border: 2px solid var(--grad-color-2); margin-left: 10px; box-shadow: none;">Watch Trailer</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="video-preview" class="container">
+        <h2>What is 3D Animation?</h2>
+        <div class="video-wrapper">
+            <iframe width="100%" height="500" src="https://www.youtube.com/embed/WhWc3b3KhnY?si=StartYourJourney" title="3D Animation Showcase" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <p style="text-align: center; margin-top: 20px; color: var(--text-gray);">
+            3D animation is the art of using motion to bring characters, vehicles, props, and more to life within TV shows, films, and games.
+        </p>
+    </section>
+
+    <section class="container">
+        <h2>Course Modules</h2>
+        <div class="card-grid">
+            <div class="card">
+                <img src="images/Modeling.jpg" alt="3D Modeling" class="responsive-img" style="margin-bottom: 15px;">
+                <h3>Step 1: Modeling</h3>
+                <p>The foundation of 3D. Learn to shape your character using polygons, topology, and sculpting tools to create the mesh.</p>
+            </div>
+            <div class="card">
+                <img src="images/rigging.jpg" alt="3D Rigging" class="responsive-img" style="margin-bottom: 15px;">
+                <h3>Step 2: Rigging</h3>
+                <p>Create the digital skeleton (armature) and control systems that allow your static model to move and deform.</p>
+            </div>
+            <div class="card">
+                <img src="images/animation.jpg" alt="3D Animation" class="responsive-img" style="margin-bottom: 15px;">
+                <h3>Step 3: Animation</h3>
+                <p>Bring your character to life. Master the graph editor, keyframes, and the 12 principles of animation.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="container" style="text-align: center;">
+        <h2 style="left: auto; transform: none;">Industry Standard Tools</h2>
+        
+        <p style="max-width: 700px; margin: 0 auto 30px auto;">
+            In this course, we focus on universal concepts, but these are the tools used by professionals at Pixar, Disney, and Ubisoft.
+        </p>
+        
+        <div class="card-grid" style="display: flex; justify-content: center; flex-wrap: wrap; gap: 20px;">
+            
+            <a href="https://www.blender.org/" target="_blank" class="card" style="width: 220px; text-align: center; padding: 1.5rem; display: flex; flex-direction: column; align-items: center; justify-content: center; text-decoration: none; color: inherit;">
+                <img src="images/blender.png" alt="Blender Logo" style="width: 80px; height: 80px; object-fit: contain; margin-bottom: 15px;">
+                <h4 style="color: #ea7600;">Blender</h4>
+                <p style="font-size: 0.8rem; color: var(--text-gray);">Open Source</p>
+            </a>
+
+            <a href="https://www.autodesk.com/products/maya/overview" target="_blank" class="card" style="width: 220px; text-align: center; padding: 1.5rem; display: flex; flex-direction: column; align-items: center; justify-content: center; text-decoration: none; color: inherit;">
+                <img src="images/maya.png" alt="Maya Logo" style="width: 80px; height: 80px; object-fit: contain; margin-bottom: 15px;">
+                <h4 style="color: #3B989E;">Maya</h4>
+                <p style="font-size: 0.8rem; color: var(--text-gray);">Industry Standard</p>
+            </a>
+
+            <a href="https://www.maxon.net/en/cinema-4d" target="_blank" class="card" style="width: 220px; text-align: center; padding: 1.5rem; display: flex; flex-direction: column; align-items: center; justify-content: center; text-decoration: none; color: inherit;">
+                <img src="images/c4d.png" alt="Cinema 4D Logo" style="width: 80px; height: 80px; object-fit: contain; margin-bottom: 15px;">
+                <h4 style="color: #007cf0;">Cinema 4D</h4>
+                <p style="font-size: 0.8rem; color: var(--text-gray);">Motion Graphics</p>
+            </a>
+
+            <a href="https://www.maxon.net/en/zbrush" target="_blank" class="card" style="width: 220px; text-align: center; padding: 1.5rem; display: flex; flex-direction: column; align-items: center; justify-content: center; text-decoration: none; color: inherit;">
+                <img src="images/zbrush.png" alt="ZBrush Logo" style="width: 80px; height: 80px; object-fit: contain; margin-bottom: 15px;">
+                <h4 style="color: #ff4d4d;">ZBrush</h4>
+                <p style="font-size: 0.8rem; color: var(--text-gray);">Digital Sculpting</p>
+            </a>
+
+        </div>
+    </section>
+
+    <section class="container">
+        <h2>Career Opportunities</h2>
+        <p style="text-align: center; margin-bottom: 30px; color: var(--text-gray);">Where can 3D animation take you? Discover the industries hiring artists today.</p>
+        <div class="card-grid">
+            
+            <div class="card" style="padding: 0; overflow: hidden; text-align: center;">
+                <img src="images/gamedesigner.jpg" alt="Game Design" style="width: 100%; height: 200px; object-fit: cover;">
+                <div style="padding: 1.5rem;">
+                    <h3>Game Design</h3>
+                    <p style="font-size: 0.9rem;">Create assets and characters for real-time engines.</p>
+                </div>
+            </div>
+
+            <div class="card" style="padding: 0; overflow: hidden; text-align: center;">
+                <img src="images/vfx.jpg" alt="VFX and Film" style="width: 100%; height: 200px; object-fit: cover;">
+                <div style="padding: 1.5rem;">
+                    <h3>VFX & Film</h3>
+                    <p style="font-size: 0.9rem;">Simulate explosions, water, and lifelike creatures.</p>
+                </div>
+            </div>
+
+            <div class="card" style="padding: 0; overflow: hidden; text-align: center;">
+                <img src="images/archviz.png" alt="ArchViz" style="width: 100%; height: 200px; object-fit: cover;">
+                <div style="padding: 1.5rem;">
+                    <h3>ArchViz</h3>
+                    <p style="font-size: 0.9rem;">Visualize buildings and interiors before they are built.</p>
+                </div>
+            </div>
+
+            <div class="card" style="padding: 0; overflow: hidden; text-align: center;">
+                <img src="images/vrar.png" alt="VR and AR" style="width: 100%; height: 200px; object-fit: cover;">
+                <div style="padding: 1.5rem;">
+                    <h3>VR & AR</h3>
+                    <p style="font-size: 0.9rem;">Build immersive worlds for virtual reality experiences.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 IM22103 Group Project. Created for Educational Purposes.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

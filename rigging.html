@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 2: 3D Rigging</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">EZ3D
+		</div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="foundations.html">Foundations</a></li> 
+            <li><a href="modeling.html">Modeling</a></li>
+            <li><a href="rigging.html" class="active">Rigging</a></li>
+            <li><a href="topic3.html">Animation</a></li>
+			<li><a href="about.html">About</a></li>
+			<li><a href="comments.html">Comments</a></li>
+        </ul>
+        <div class="hamburger" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <div class="container content-page">
+        
+        <div style="text-align: center; margin-bottom: 40px;">
+            <h1 style="margin-bottom: 10px;">Module 2: The Art of Rigging</h1>
+            <p style="color: var(--text-gray); max-width: 600px; margin: 0 auto;">
+                Building the digital skeleton. Without rigging, your 3D models are just statues. Rigging gives them the ability to move, bend, and act.
+            </p>
+        </div>
+
+        <div class="video-wrapper" style="box-shadow: 0 0 30px rgba(121, 40, 202, 0.2); margin-bottom: 50px;">
+            <iframe width="100%" height="500" src="https://www.youtube.com/embed/m-Obo_nC3SM?si=RiggingBasics" title="Rigging Tutorial" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+
+        <h2 style="text-align: center;">The Rigging Ecosystem</h2>
+        <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); margin-top: 20px; margin-bottom: 50px;">
+            
+            <div class="card" style="padding: 2rem; border-top: 3px solid var(--grad-color-3);">
+                <h3>1. Armature</h3>
+                <p style="font-size: 0.9rem; margin-top: 10px;">The hierarchy of bones. Parent bones (like the thigh) drag child bones (like the shin) when they move.</p>
+            </div>
+            
+            <div class="card" style="padding: 2rem; border-top: 3px solid var(--grad-color-5);">
+                <h3>2. Weight Painting</h3>
+                <p style="font-size: 0.9rem; margin-top: 10px;">The "glue" between mesh and bone. 
+                <br><strong style="color: #ff4d4d;">Red</strong> = 100% movement. 
+                <br><strong style="color: #007cf0;">Blue</strong> = 0% movement.</p>
+            </div>
+
+            <div class="card" style="padding: 2rem; border-top: 3px solid var(--grad-color-2);">
+                <h3>3. Constraints</h3>
+                <p style="font-size: 0.9rem; margin-top: 10px;">Rules that limit movement. For example, a "Limit Rotation" constraint stops a knee from bending backwards.</p>
+            </div>
+        </div>
+
+        <hr>
+
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 40px; margin: 50px 0;">
+            
+            <div style="flex: 1; min-width: 300px;">
+                <h2>Understanding Kinematics</h2>
+                <p style="margin-bottom: 15px;">How do we calculate movement? There are two mathematical methods used in every professional rig:</p>
+                
+                <h4 style="color: var(--grad-color-1);">Forward Kinematics (FK)</h4>
+                <p style="font-size: 0.9rem; color: var(--text-gray); margin-bottom: 15px;">
+                    Rotations flow <em>down</em> the chain. Shoulder -> Elbow -> Hand. Ideal for swinging motions (walking arms, swimming).
+                </p>
+
+                <h4 style="color: var(--grad-color-4);">Inverse Kinematics (IK)</h4>
+                <p style="font-size: 0.9rem; color: var(--text-gray);">
+                    The end of the chain (Hand/Foot) controls the rest. You move the hand, and the arm follows. Essential for keeping feet planted on the floor.
+                </p>
+            </div>
+
+            <div class="video-wrapper" style="flex: 1; min-width: 300px;">
+                 <img src="images/fkvsik.png" alt="FK vs IK Visual" class="responsive-img" style="box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+                <p class="caption" style="text-align: center;">Fig 2.2: IK handles contact; FK handles arcs.</p>
+            </div>
+        </div>
+
+        <div class="quiz-section" style="margin-top: 50px;">
+            <h3 style="text-align: center; margin-bottom: 20px;">Rigging Quiz</h3>
+            
+            <div class="quiz-question" style="margin-bottom: 30px;">
+                <p style="font-weight: bold; margin-bottom: 10px;">1. If a bone moves but the mesh stays behind, what did you likely forget?</p>
+                <div class="quiz-options">
+                    <button onclick="checkAnswer(this, false)">To Add Textures</button>
+                    <button onclick="checkAnswer(this, true)">Weight Painting / Parenting</button>
+                    <button onclick="checkAnswer(this, false)">To Add Lights</button>
+                </div>
+            </div>
+
+            <div class="quiz-question">
+                <p style="font-weight: bold; margin-bottom: 10px;">2. Which bone type is the "Parent" of the Shin bone?</p>
+                <div class="quiz-options">
+                    <button onclick="checkAnswer(this, true)">Thigh Bone</button>
+                    <button onclick="checkAnswer(this, false)">Foot Bone</button>
+                    <button onclick="checkAnswer(this, false)">Spine Bone</button>
+                </div>
+            </div>
+            
+            <p id="quiz-result" style="text-align: center; margin-top: 15px; font-weight: bold;"></p>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 IM22103 Group Project.</p>
+    </footer>
+
+    <script>
+        function checkAnswer(button, isCorrect) {
+            let parentDiv = button.parentElement;
+            let buttons = parentDiv.getElementsByTagName("button");
+            
+            for (let i = 0; i < buttons.length; i++) {
+                buttons[i].style.background = "rgba(255, 255, 255, 0.1)"; 
+                buttons[i].style.border = "1px solid rgba(255, 255, 255, 0.1)";
+            }
+
+            if (isCorrect) {
+                button.style.background = "rgba(0, 223, 216, 0.4)"; 
+                button.style.border = "1px solid #00dfd8";
+                button.innerText = button.innerText.replace(" ❌", "") + " ✅"; 
+            } else {
+                button.style.background = "rgba(255, 77, 77, 0.4)"; 
+                button.style.border = "1px solid #ff4d4d";
+                button.innerText = button.innerText.replace(" ✅", "") + " ❌"; 
+            }
+        }
+
+        function toggleMenu() {
+            const navLinks = document.getElementById("navLinks");
+            navLinks.classList.toggle("active");
+        }
+    </script>
+</body>
+</html>

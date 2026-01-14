@@ -1,0 +1,252 @@
+/* --- GLOBAL STYLES & TYPOGRAPHY --- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+:root {
+    --bg-dark: #0a0a1a; /* Deep dark background */
+    --text-light: #ffffff;
+    --text-gray: #b3b3b3;
+    /* Vibrant Gradient Colors from the image */
+    --grad-color-1: #007cf0; /* Blue */
+    --grad-color-2: #00dfd8; /* Teal */
+    --grad-color-3: #7928ca; /* Purple */
+    --grad-color-4: #ff0080; /* Pink */
+    --grad-color-5: #ff4d4d; /* Red-Orange */
+    --grad-color-6: #f9cb28; /* Yellow */
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    line-height: 1.6;
+    overflow-x: hidden; /* Prevent horizontal scroll */
+}
+
+a { text-decoration: none; color: inherit; transition: all 0.3s ease; }
+ul { list-style: none; }
+
+/* --- BACKGROUND --- */
+/* Create the flowing, colorful background effect */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: 
+        radial-gradient(circle at 20% 30%, var(--grad-color-3) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, var(--grad-color-1) 0%, transparent 50%),
+        radial-gradient(circle at 40% 80%, var(--grad-color-4) 0%, transparent 50%),
+        radial-gradient(circle at 90% 90%, var(--grad-color-6) 0%, transparent 50%);
+    filter: blur(80px); /* Blurs the colors together */
+    opacity: 0.4; /* Makes it subtle */
+    z-index: -2;
+}
+
+/* --- NAVIGATION BAR --- */
+.navbar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.5rem 3rem;
+    background: rgba(255, 255, 255, 0.05); /* Transparent glass effect */
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    position: sticky; top: 0; z-index: 100;
+}
+
+.logo {
+    font-size: 1.8rem; font-weight: 700; letter-spacing: 1px;
+    background: linear-gradient(to right, var(--grad-color-2), var(--grad-color-4));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.nav-links { display: flex; gap: 2rem; }
+.nav-links a {
+    font-weight: 500; font-size: 1rem; opacity: 0.8;
+    position: relative;
+}
+.nav-links a:hover, .nav-links a.active {
+    opacity: 1; color: var(--grad-color-2);
+}
+/* Add a small glowing dot under active link */
+.nav-links a.active::after {
+    content: ''; position: absolute;
+    bottom: -5px; left: 50%; transform: translateX(-50%);
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--grad-color-2);
+    box-shadow: 0 0 10px var(--grad-color-2);
+}
+
+.hamburger { display: none; cursor: pointer; flex-direction: column; gap: 6px; }
+.hamburger span {
+    width: 30px; height: 3px; background-color: var(--text-light);
+    border-radius: 5px; transition: all 0.3s;
+}
+
+/* --- HERO SECTION --- */
+.hero {
+    height: 85vh;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center;
+    padding: 0 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Add a dynamic, colorful overlay to the hero background */
+.hero::after {
+    content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(135deg, var(--grad-color-3), var(--grad-color-1), var(--grad-color-5));
+    mix-blend-mode: overlay; opacity: 0.6; z-index: -1;
+}
+
+.hero-content { max-width: 800px; z-index: 2; }
+
+.hero h1 {
+    font-size: 4.5rem; font-weight: 700;
+    line-height: 1.1; margin-bottom: 1.5rem;
+    text-transform: uppercase;
+    /* Make the text itself a gradient */
+    background: linear-gradient(to right, #fff, var(--grad-color-2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 20px rgba(0, 223, 216, 0.3));
+}
+
+.hero p {
+    font-size: 1.2rem; color: var(--text-gray);
+    margin-bottom: 2.5rem; max-width: 600px; margin-left: auto; margin-right: auto;
+}
+
+/* Modern Gradient Button */
+.btn {
+    display: inline-block;
+    padding: 12px 36px;
+    background: linear-gradient(90deg, var(--grad-color-3), var(--grad-color-4));
+    color: var(--text-light);
+    border-radius: 50px;
+    font-weight: 600; letter-spacing: 1px;
+    box-shadow: 0 10px 20px -10px rgba(121, 40, 202, 0.5);
+    position: relative; overflow: hidden; z-index: 1;
+}
+.btn::before {
+    content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(90deg, var(--grad-color-4), var(--grad-color-3));
+    opacity: 0; transition: opacity 0.3s; z-index: -1;
+}
+.btn:hover { transform: translateY(-3px); box-shadow: 0 15px 30px -10px rgba(121, 40, 202, 0.7); }
+.btn:hover::before { opacity: 1; }
+
+/* --- SECTIONS & CARDS (Glassmorphism Style) --- */
+.container {
+    max-width: 1100px; margin: 4rem auto; padding: 2rem;
+    background: rgba(255, 255, 255, 0.03); /* Subtle glass background */
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+}
+
+h2 {
+    font-size: 2.5rem; text-align: center; margin-bottom: 3rem;
+    position: relative; display: inline-block; left: 50%; transform: translateX(-50%);
+}
+h2::after {
+    content: ''; position: absolute; bottom: -10px; left: 0;
+    width: 60%; height: 4px; background: var(--grad-color-4);
+    border-radius: 2px;
+}
+
+.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+
+.card {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 2.5rem 2rem; border-radius: 20px;
+    text-align: left;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+    position: relative; overflow: hidden;
+}
+.card:hover {
+    transform: translateY(-10px);
+    background: rgba(255, 255, 255, 0.08);
+    border-color: var(--grad-color-2);
+    box-shadow: 0 20px 40px -20px rgba(0, 223, 216, 0.3);
+}
+/* Colorful top border for cards */
+.card::before {
+    content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 5px;
+    background: linear-gradient(90deg, var(--grad-color-1), var(--grad-color-4));
+}
+
+.card h3 { font-size: 1.5rem; margin-bottom: 1rem; }
+.card p { color: var(--text-gray); }
+
+/* --- CONTENT PAGE STYLES --- */
+.content-page h1 { font-size: 3rem; text-align: center; margin-bottom: 2rem; }
+.media-container { margin: 2rem 0; }
+.responsive-img {
+    width: 100%; border-radius: 15px;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+}
+.caption { text-align: center; color: var(--text-gray); font-style: italic; margin-top: 10px; }
+.video-wrapper {
+    border-radius: 15px; overflow: hidden;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+hr { border: none; height: 1px; background: rgba(255, 255, 255, 0.2); margin: 3rem 0; }
+
+/* --- MODERN QUIZ --- */
+.quiz-section {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 2.5rem; border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    position: relative;
+}
+/* Add a glowing border effect */
+.quiz-section::after {
+    content: ''; position: absolute; inset: -2px;
+    background: linear-gradient(45deg, var(--grad-color-3), var(--grad-color-6), var(--grad-color-1));
+    border-radius: 22px; z-index: -1; opacity: 0.3; filter: blur(5px);
+}
+
+.quiz-section h3 { font-size: 1.8rem; margin-bottom: 1rem; color: var(--grad-color-6); }
+.quiz-options button {
+    display: block; width: 100%; padding: 15px 20px; margin: 10px 0;
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-light); border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px; font-size: 1rem; cursor: pointer; text-align: left;
+    transition: all 0.2s;
+}
+.quiz-options button:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateX(5px);
+}
+
+/* --- FOOTER --- */
+footer {
+    text-align: center; padding: 2rem;
+    background: rgba(10, 10, 26, 0.8);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    color: var(--text-gray);
+    font-size: 0.9rem;
+}
+
+/* --- RESPONSIVENESS --- */
+@media (max-width: 768px) {
+    .navbar { padding: 1rem 1.5rem; }
+    .nav-links {
+        position: fixed; top: 70px; right: -100%;
+        flex-direction: column; background: rgba(10, 10, 26, 0.95);
+        backdrop-filter: blur(15px); width: 70%; height: 100vh;
+        padding: 3rem 2rem; transition: 0.4s ease-in-out;
+        border-left: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .nav-links.active { right: 0; }
+    .hamburger { display: flex; }
+    
+    .hero h1 { font-size: 3rem; }
+    .hero p { font-size: 1rem; }
+    .container { padding: 1.5rem; margin: 2rem auto; }
+    h2 { font-size: 2rem; }
+}

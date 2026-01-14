@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 1: 3D Modeling</title>
+    <link rel="stylesheet" href="style.css">
+
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
+    
+    <style>
+        /* Style for the 3D Viewer */
+        model-viewer {
+            width: 100%;
+            height: 400px; /* Adjusted height so it fits well */
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">EZ3D</div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="foundations.html">Foundations</a></li> 
+            <li><a href="modeling.html" class="active">Modeling</a></li>
+            <li><a href="rigging.html">Rigging</a></li>
+            <li><a href="topic3.html">Animation</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="comments.html">Comments</a></li>
+        </ul>
+        <div class="hamburger" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <div class="container content-page">
+        <h1>Module 1: The Basics of Modeling</h1>
+        
+        <p class="intro-text" style="font-size: 1.2rem; color: var(--text-gray); margin-bottom: 30px;">
+            3D modeling is the process of developing a mathematical representation of any surface of an object in three dimensions. Think of it as "digital sculpting."
+        </p>
+
+        <h3 style="margin-bottom: 10px; color: var(--grad-color-2);">Interactive Demo</h3>
+      <model-viewer 
+            src="3dmodel/model.glb" 
+            alt="A 3D model of an astronaut" 
+            auto-rotate 
+            camera-controls 
+            shadow-intensity="1"
+            poster="https://placehold.co/800x400/1a1a2e/00dfd8?text=Loading+3D+Model..."
+        >
+        </model-viewer>
+        <p class="caption" style="margin-bottom: 40px;">Try it: Click and drag to rotate the "Kepo Boy".</p>
+
+        <div class="media-container">
+            <img src="images/wireframevssolid.jpg" alt="Wireframe vs Solid" class="responsive-img">
+          <p class="caption">Fig 1.0: A 3D mesh is composed of a complex network of points and lines.</p>
+      </div>
+
+        <hr>
+
+        <h2>The Building Blocks</h2>
+        <p>Every 3D model, no matter how complex, is built from three fundamental components :</p>
+        
+        <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin-top: 20px;">
+            <div class="card" style="padding: 1.5rem;">
+                <h3 style="color: var(--grad-color-2);">1. Vertex</h3>
+                <p>A single point in 3D space (X, Y, Z). It is the smallest unit of a 3D model.</p>
+            </div>
+            <div class="card" style="padding: 1.5rem;">
+                <h3 style="color: var(--grad-color-3);">2. Edge</h3>
+                <p>A straight line connecting two vertices. Edges define the shape/outline of the model.</p>
+            </div>
+            <div class="card" style="padding: 1.5rem;">
+                <h3 style="color: var(--grad-color-4);">3. Face</h3>
+                <p>A flat surface enclosed by edges (usually 3 or 4). This is what is rendered and seen.</p>
+            </div>
+        </div>
+
+        <br><br>
+
+        <h2>Understanding Topology</h2>
+        <p>
+            <strong>Topology</strong> refers to the flow and organization of the edge loops on your model. 
+            Good topology uses <em>Quads</em> (4-sided polygons) because they deform cleanly during animation. 
+            Bad topology uses <em>N-gons</em> (5+ sides), which cause shading errors.
+        </p>
+        
+        <div class="media-container">
+            <img src="images/goodtopology.jpg" alt="Topology Examples" class="responsive-img">
+            <p class="caption">Fig 1.2: Clean topology (right) allows for smooth bending at the joints.</p>
+        </div>
+
+        <hr>
+
+        <h2>Video Tutorial: Modeling a Chair</h2>
+        <p>Watch this short breakdown of how to model a simple object using Box Modeling techniques.</p>
+        
+        <div class="video-wrapper">
+            <iframe width="100%" height="450" src="https://www.youtube.com/embed/Hf2esGA7vCc?si=BeginnerModeling" title="Blender Modeling Tutorial" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+
+        <hr>
+
+        <div class="quiz-section">
+            <h3 style="text-align: center; margin-bottom: 20px;">Knowledge Check</h3>
+            
+            <div class="quiz-question" style="margin-bottom: 30px;">
+                <p style="font-weight: bold; margin-bottom: 10px;">1. What is the single smallest point in a 3D model called?</p>
+                <div class="quiz-options">
+                    <button onclick="checkAnswer(this, false)">Pixel</button>
+                    <button onclick="checkAnswer(this, true)">Vertex</button>
+                    <button onclick="checkAnswer(this, false)">Voxel</button>
+                </div>
+            </div>
+
+            <div class="quiz-question">
+                <p style="font-weight: bold; margin-bottom: 10px;">2. For animation, which type of polygon is preferred?</p>
+                <div class="quiz-options">
+                    <button onclick="checkAnswer(this, true)">Quads (4 sides)</button>
+                    <button onclick="checkAnswer(this, false)">N-gons (5+ sides)</button>
+                    <button onclick="checkAnswer(this, false)">Triangles (3 sides)</button>
+                </div>
+            </div>
+            
+            <p id="quiz-result" style="text-align: center; margin-top: 15px; font-weight: bold;"></p>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 IM22103 Group Project.</p>
+    </footer>
+
+    <script>
+        // Simple logic to handle the quiz button colors
+        function checkAnswer(button, isCorrect) {
+            // Reset all buttons in this specific question container
+            let parentDiv = button.parentElement;
+            let buttons = parentDiv.getElementsByTagName("button");
+            
+            for (let i = 0; i < buttons.length; i++) {
+                buttons[i].style.background = "rgba(255, 255, 255, 0.1)"; // Reset to default glass
+                buttons[i].style.border = "1px solid rgba(255, 255, 255, 0.1)";
+            }
+
+            // Set color based on answer
+            if (isCorrect) {
+                button.style.background = "rgba(0, 223, 216, 0.4)"; // Green/Teal for correct
+                button.style.border = "1px solid #00dfd8";
+                button.innerText = button.innerText.replace(" ❌", "") + " ✅"; // Add checkmark
+            } else {
+                button.style.background = "rgba(255, 77, 77, 0.4)"; // Red for wrong
+                button.style.border = "1px solid #ff4d4d";
+                button.innerText = button.innerText.replace(" ✅", "") + " ❌"; // Add X
+            }
+        }
+        
+        // Mobile Menu Toggle (from your previous pages)
+        function toggleMenu() {
+            const navLinks = document.getElementById("navLinks");
+            navLinks.classList.toggle("active");
+        }
+    </script>
+</body>
+</html>

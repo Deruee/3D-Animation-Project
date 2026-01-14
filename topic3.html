@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 3: Animation & Rendering</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">EZ3D
+		</div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="foundations.html">Foundations</a></li> 
+            <li><a href="modeling.html">Modeling</a></li>
+            <li><a href="rigging.html">Rigging</a></li>
+            <li><a href="topic3.html" class="active">Animation</a></li>
+			<li><a href="about.html">About</a></li>
+			<li><a href="comments.html">Comments</a></li>
+        </ul>
+        <div class="hamburger" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <div class="container content-page">
+        <h1>Module 3: Animation & Rendering</h1>
+
+    <p>
+        This module introduces basic animation principles and demonstrates how rendering transforms a 3D scene into a polished final image.
+    </p>
+
+    <hr>
+
+    <h2>Animation Principles</h2>
+    <ul>
+        <li><strong>Squash & Stretch</strong> – Adds weight and realism</li>
+        <li><strong>Timing</strong> – Controls speed and emotion</li>
+        <li><strong>Anticipation</strong> – Prepares the viewer for motion</li>
+    </ul>
+
+    <div class="media-container">
+        <img id="animImage" src="images/stiff.gif" class="responsive-img" alt="Animation example">
+        <p class="caption" id="animCaption">
+            Example of stiff animation with no weight or fluid motion.
+        </p>
+    </div>
+
+    <div class="quiz-options">
+        <button id="btnStiff">Stiff Animation</button>
+		<button id="btnSmooth">Smooth Animation</button>
+    </div>
+
+    <hr>
+
+    <h2>Rendering: From Scene to Final Image</h2>
+
+    <p>
+        Rendering is the process of generating the final image by calculating lighting, shadows, textures, and camera effects.
+    </p>
+
+    <div class="media-container">
+        <img id="renderImage" src="images/viewport.jpeg" class="responsive-img" alt="Rendering comparison">
+        <p class="caption" id="renderCaption">
+            Viewport preview: basic lighting and lower visual quality.
+        </p>
+    </div>
+
+    <div class="quiz-options">
+        <button id="btnViewport">Viewport</button>
+		<button id="btnFinal">Final Render</button>
+    </div>
+
+    <hr>
+
+    <!-- Proper Quiz Section -->
+    <div class="quiz-question">
+  <p><strong>1. Which animation looks more realistic?</strong></p>
+  <div class="quiz-options">
+    <button onclick="checkAnswer(this, true)">Smooth animation</button>
+    <button onclick="checkAnswer(this, false)">Stiff animation</button>
+  </div>
+</div>
+
+<div class="quiz-question">
+  <p><strong>2. Which image is suitable for final presentation?</strong></p>
+  <div class="quiz-options">
+    <button onclick="checkAnswer(this, false)">Viewport preview</button>
+    <button onclick="checkAnswer(this, true)">Final render</button>
+  </div>
+</div>
+</div>
+
+<footer>
+    <p>&copy; 2026 IM22103 Group Project.</p>
+</footer>
+
+<script>
+  // ==========================
+  // Navigation (hamburger)
+  // ==========================
+  function toggleMenu() {
+    document.getElementById("navLinks").classList.toggle("active");
+  }
+
+  // ==========================
+  // Animation Toggle
+  // ==========================
+  function showStiff() {
+    document.getElementById("animImage").src = "images/stiff.gif";
+    document.getElementById("animCaption").innerText =
+      "Example of stiff animation with no weight or fluid motion.";
+  }
+
+  function showSmooth() {
+    document.getElementById("animImage").src = "images/smooth.gif";
+    document.getElementById("animCaption").innerText =
+      "Example of smooth animation using better timing and spacing.";
+  }
+
+  // ==========================
+  // Rendering Toggle
+  // ==========================
+  function showViewport() {
+    document.getElementById("renderImage").src = "images/viewport.jpeg";
+    document.getElementById("renderCaption").innerText =
+      "Viewport preview: basic lighting and lower visual quality.";
+  }
+
+  function showFinal() {
+    document.getElementById("renderImage").src = "images/finalrender.jpeg";
+    document.getElementById("renderCaption").innerText =
+      "Final render: improved lighting, shadows, and realism.";
+  }
+
+  // ==========================
+  // Quiz logic (consistent style)
+  // ==========================
+  function checkAnswer(button, isCorrect) {
+    let parentDiv = button.parentElement;
+    let buttons = parentDiv.getElementsByTagName("button");
+
+    for (let i = 0; i < buttons.length; i++) {
+      buttons[i].style.background = "rgba(255,255,255,0.1)";
+      buttons[i].style.border = "1px solid rgba(255,255,255,0.1)";
+      buttons[i].innerText = buttons[i].innerText.replace(" ✅", "").replace(" ❌", "");
+    }
+
+    if (isCorrect) {
+      button.style.background = "rgba(0, 223, 216, 0.4)";
+      button.style.border = "1px solid #00dfd8";
+      button.innerText += " ✅";
+    } else {
+      button.style.background = "rgba(255, 77, 77, 0.4)";
+      button.style.border = "1px solid #ff4d4d";
+      button.innerText += " ❌";
+    }
+  }
+
+  // ==========================
+  // Button Wiring
+  // ==========================
+  document.addEventListener("DOMContentLoaded", function () {
+    document.getElementById("btnStiff").addEventListener("click", showStiff);
+    document.getElementById("btnSmooth").addEventListener("click", showSmooth);
+
+    document.getElementById("btnViewport").addEventListener("click", showViewport);
+    document.getElementById("btnFinal").addEventListener("click", showFinal);
+  });
+</script>
+
+
+</body>
+</html>
